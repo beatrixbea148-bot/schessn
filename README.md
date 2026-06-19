@@ -329,6 +329,8 @@
 
     .section-warm .lesson-card,
     .section-warm .rule-item,
+    .section-warm .opening-card,
+    .section-warm .notation-card,
     .section-warm .video-card,
     .section-warm .puzzle-shell {
       border-color: rgba(33, 26, 18, 0.16);
@@ -409,6 +411,8 @@
 
     .lesson-card,
     .rule-item,
+    .opening-card,
+    .notation-card,
     .video-card,
     .puzzle-shell {
       border: 1px solid var(--line);
@@ -451,6 +455,8 @@
 
     .section-warm .lesson-card p,
     .section-warm .rule-item p,
+    .section-warm .opening-card p,
+    .section-warm .notation-card p,
     .section-warm .video-card p,
     .section-warm .puzzle-info p {
       color: #5d5144;
@@ -499,6 +505,99 @@
     .rule-item p {
       margin-bottom: 0;
       font-size: 0.95rem;
+    }
+
+    .opening-grid,
+    .notation-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .opening-card,
+    .notation-card {
+      overflow: hidden;
+    }
+
+    .opening-body,
+    .notation-card {
+      padding: 20px;
+    }
+
+    .opening-body h3,
+    .notation-card h3 {
+      margin-bottom: 8px;
+      font-size: 1.18rem;
+      line-height: 1.2;
+    }
+
+    .opening-line {
+      display: inline-flex;
+      margin-bottom: 12px;
+      padding: 6px 9px;
+      border-radius: 6px;
+      background: rgba(127, 166, 80, 0.14);
+      color: var(--green-dark);
+      font-size: 0.88rem;
+      font-weight: 900;
+    }
+
+    .mini-board {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      width: 100%;
+      aspect-ratio: 1;
+      border-bottom: 1px solid rgba(33, 26, 18, 0.16);
+      background: #211a12;
+    }
+
+    .mini-square {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1rem, 3vw, 2rem);
+      line-height: 1;
+      user-select: none;
+    }
+
+    .notation-grid {
+      grid-template-columns: 1.1fr 0.9fr 1fr;
+    }
+
+    .notation-list {
+      display: grid;
+      gap: 10px;
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .notation-list li {
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 12px;
+      align-items: start;
+      color: var(--muted);
+    }
+
+    .notation-list code {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 30px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--soft);
+      font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+      font-weight: 900;
+    }
+
+    .notation-card.callout {
+      background:
+        linear-gradient(135deg, rgba(127, 166, 80, 0.22), rgba(231, 182, 93, 0.14)),
+        var(--panel);
     }
 
     .video-grid {
@@ -610,6 +709,66 @@
       font-weight: 900;
     }
 
+    .puzzle-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-pill {
+      min-height: 66px;
+      padding: 10px 12px;
+      border: 1px solid rgba(33, 26, 18, 0.14);
+      border-radius: var(--radius);
+      background: #f7efe2;
+    }
+
+    .stat-pill strong,
+    .stat-pill span {
+      display: block;
+    }
+
+    .stat-pill strong {
+      color: #211a12;
+      font-size: 1.08rem;
+      line-height: 1.1;
+    }
+
+    .stat-pill span {
+      margin-top: 5px;
+      color: #5d5144;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .progress-track {
+      height: 9px;
+      margin-bottom: 18px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(33, 26, 18, 0.12);
+    }
+
+    .progress-fill {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--green);
+      transition: width 180ms ease;
+    }
+
+    .puzzle-hint {
+      min-height: 48px;
+      margin: 0;
+      padding: 11px 13px;
+      border: 1px solid rgba(127, 166, 80, 0.28);
+      border-radius: var(--radius);
+      background: rgba(127, 166, 80, 0.12);
+      color: #2c261f;
+    }
+
     .answers {
       display: grid;
       gap: 10px;
@@ -636,6 +795,12 @@
       transform: translateX(2px);
       border-color: var(--green);
       outline: none;
+    }
+
+    .answer-button:disabled {
+      cursor: default;
+      transform: none;
+      opacity: 0.86;
     }
 
     .answer-button.correct {
@@ -736,7 +901,9 @@
       }
 
       .lesson-grid,
-      .rules-grid {
+      .rules-grid,
+      .opening-grid,
+      .notation-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
@@ -811,7 +978,10 @@
 
     @media (max-width: 580px) {
       .lesson-grid,
-      .rules-grid {
+      .rules-grid,
+      .opening-grid,
+      .notation-grid,
+      .puzzle-stats {
         grid-template-columns: 1fr;
       }
 
@@ -852,7 +1022,9 @@
       <div class="nav-links">
         <a href="#paths">Lessons</a>
         <a href="#rules">Rules</a>
+        <a href="#openings">Openings</a>
         <a href="#videos">Videos</a>
+        <a href="#notation">Notation</a>
         <a href="#puzzles">Puzzles</a>
         <a href="#plan">Study Plan</a>
       </div>
@@ -883,7 +1055,7 @@
               <span>core rules</span>
             </div>
             <div class="metric">
-              <strong>3</strong>
+              <strong>6</strong>
               <span>board puzzles</span>
             </div>
           </div>
@@ -1085,6 +1257,60 @@
       </div>
     </section>
 
+    <section id="openings" class="section-dark" aria-labelledby="openings-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Opening compass</p>
+            <h2 id="openings-title">Start with a plan</h2>
+          </div>
+          <p class="section-intro">Openings are easier to remember when each one has a job: control the center, develop pieces, and get the king safe.</p>
+        </div>
+
+        <div class="opening-grid">
+          <article class="opening-card">
+            <div class="mini-board" data-fen="r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R" aria-label="Italian Game position"></div>
+            <div class="opening-body">
+              <span class="opening-line">1. e4 e5 2. Nf3 Nc6 3. Bc4</span>
+              <h3>Italian Game</h3>
+              <p>Fast development, pressure on f7, and simple castling plans make this a friendly first opening for White.</p>
+              <ul class="topic-list">
+                <li>Open center</li>
+                <li>Quick castle</li>
+                <li>f7 pressure</li>
+              </ul>
+            </div>
+          </article>
+          <article class="opening-card">
+            <div class="mini-board" data-fen="rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR" aria-label="Queen's Gambit position"></div>
+            <div class="opening-body">
+              <span class="opening-line">1. d4 d5 2. c4</span>
+              <h3>Queen's Gambit</h3>
+              <p>White offers a wing pawn to pull Black away from the center and build a strong pawn duo.</p>
+              <ul class="topic-list">
+                <li>Central space</li>
+                <li>Pawn tension</li>
+                <li>Piece harmony</li>
+              </ul>
+            </div>
+          </article>
+          <article class="opening-card">
+            <div class="mini-board" data-fen="rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR" aria-label="Sicilian Defense position"></div>
+            <div class="opening-body">
+              <span class="opening-line">1. e4 c5</span>
+              <h3>Sicilian Defense</h3>
+              <p>Black fights from the side, creates an unbalanced pawn structure, and plays for active counterplay.</p>
+              <ul class="topic-list">
+                <li>Counterattack</li>
+                <li>Open c-file</li>
+                <li>Sharp play</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="videos" class="section-dark" aria-labelledby="videos-title">
       <div class="wrap">
         <div class="section-head">
@@ -1127,6 +1353,49 @@
       </div>
     </section>
 
+    <section id="notation" class="section-dark" aria-labelledby="notation-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Notation</p>
+            <h2 id="notation-title">Read your games</h2>
+          </div>
+          <p class="section-intro">Chess notation turns a game into a study file. Learn the few symbols that appear constantly and review becomes much easier.</p>
+        </div>
+
+        <div class="notation-grid">
+          <article class="notation-card">
+            <h3>Common move symbols</h3>
+            <p>Algebraic notation starts with the piece, then the destination square. Pawns usually skip the piece letter.</p>
+            <ul class="notation-list">
+              <li><code>Nf3</code><span>Knight moves to f3.</span></li>
+              <li><code>exd5</code><span>The e-pawn captures on d5.</span></li>
+              <li><code>O-O</code><span>Kingside castling.</span></li>
+              <li><code>Qxf7#</code><span>Queen captures on f7 with checkmate.</span></li>
+            </ul>
+          </article>
+          <article class="notation-card callout">
+            <h3>Board coordinates</h3>
+            <p>Files run a through h from White's left to right. Ranks run 1 through 8 from White's side to Black's side.</p>
+            <ul class="topic-list">
+              <li>a1 is dark</li>
+              <li>White starts on ranks 1-2</li>
+              <li>Black starts on ranks 7-8</li>
+            </ul>
+          </article>
+          <article class="notation-card">
+            <h3>Review prompt</h3>
+            <p>After each game, write one sentence for the opening, one for the tactic you missed, and one for the endgame plan you wanted.</p>
+            <ul class="notation-list">
+              <li><code>?</code><span>A mistake worth reviewing.</span></li>
+              <li><code>!</code><span>A strong move with a clear idea.</span></li>
+              <li><code>+/-</code><span>White is clearly better.</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="puzzles" class="section-warm" aria-labelledby="puzzles-title">
       <div class="wrap">
         <div class="section-head">
@@ -1147,13 +1416,33 @@
               <span class="badge" id="puzzleLevel">Beginner</span>
               <span class="badge" id="puzzleSide">White to move</span>
             </div>
+            <div class="puzzle-stats" aria-label="Puzzle progress">
+              <div class="stat-pill">
+                <strong id="puzzleCounter">1 / 6</strong>
+                <span>Position</span>
+              </div>
+              <div class="stat-pill">
+                <strong id="puzzleSolved">0</strong>
+                <span>Solved</span>
+              </div>
+              <div class="stat-pill">
+                <strong id="puzzleStreak">0</strong>
+                <span>Streak</span>
+              </div>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <span class="progress-fill" id="puzzleProgress"></span>
+            </div>
             <h3 id="puzzleTitle">Puzzle title</h3>
             <p id="puzzlePrompt">Puzzle prompt</p>
+            <p class="puzzle-hint hidden" id="puzzleHint">Hint text</p>
             <div class="answers" id="answers"></div>
             <p class="feedback" id="feedback">Choose the strongest move.</p>
             <div class="puzzle-actions">
+              <button class="button secondary" type="button" id="hintPuzzle">Hint</button>
+              <button class="button secondary" type="button" id="revealPuzzle">Reveal</button>
               <button class="button" type="button" id="nextPuzzle">Next Puzzle</button>
-              <button class="button secondary" type="button" id="resetPuzzle">Reset</button>
+              <button class="button secondary" type="button" id="resetPuzzle">Reset Score</button>
             </div>
           </div>
         </div>
@@ -1224,6 +1513,7 @@
         prompt: "Black's king is trapped by its own pawns. Which move ends the game?",
         fen: "6k1/5ppp/8/8/8/8/5PPP/4R1K1",
         targets: ["e8"],
+        hint: "Look for a rook move that uses the open file and attacks the king from the back rank.",
         answers: [
           { move: "Re8#", correct: true },
           { move: "Rg1", correct: false },
@@ -1238,6 +1528,7 @@
         prompt: "White can attack the black king and queen at the same time.",
         fen: "8/8/4k3/7q/8/3N4/8/4K3",
         targets: ["f4"],
+        hint: "The knight wants a square where it checks the king and also points at h5.",
         answers: [
           { move: "Nf4+", correct: true },
           { move: "Nc1", correct: false },
@@ -1252,16 +1543,65 @@
         prompt: "White's queen is guarding too much. Find the forcing capture.",
         fen: "6k1/5ppp/8/2b5/8/6q1/5QPP/6K1",
         targets: ["f2"],
+        hint: "The bishop on c5 quietly protects the square next to White's king.",
         answers: [
           { move: "Qxf2+", correct: true },
           { move: "Qg4", correct: false },
           { move: "Kh7", correct: false }
         ],
         feedback: "Qxf2+ removes the defender and gives check. The bishop on c5 protects f2, so the capture cannot be answered by Kxf2."
+      },
+      {
+        level: "Beginner",
+        side: "White to move",
+        title: "Queen joins the attack",
+        prompt: "The bishop already controls the key diagonal. Which queen move finishes the game?",
+        fen: "6kr/5ppp/8/8/2B5/5Q2/6PP/6K1",
+        targets: ["f7"],
+        hint: "The queen can capture a pawn next to the king, and the bishop protects that landing square.",
+        answers: [
+          { move: "Qxf7#", correct: true },
+          { move: "Qxf7+", correct: false },
+          { move: "Bc4", correct: false }
+        ],
+        feedback: "Qxf7# is mate because the queen attacks g8, the bishop protects f7, and Black's own pieces block the escape squares."
+      },
+      {
+        level: "Intermediate",
+        side: "White to move",
+        title: "Capture the pinned queen",
+        prompt: "Black's queen is lined up with the king. Which capture wins material with check?",
+        fen: "4k3/3q4/5N2/1B6/8/8/8/4K3",
+        targets: ["d7"],
+        hint: "Your bishop can take the queen, and your knight protects the bishop afterward.",
+        answers: [
+          { move: "Bxd7+", correct: true },
+          { move: "Nxd7", correct: false },
+          { move: "Bf1", correct: false }
+        ],
+        feedback: "Bxd7+ wins the queen with check. The knight on f6 protects d7, so Black cannot simply recapture."
+      },
+      {
+        level: "Advanced",
+        side: "White to move",
+        title: "Pawn break with opposition",
+        prompt: "Use the king's support to push the pawn and force the black king backward.",
+        fen: "8/8/8/3k4/8/3K4/4P3/8",
+        targets: ["e4"],
+        hint: "The pawn can advance two squares because it is still on its starting square.",
+        answers: [
+          { move: "e4+", correct: true },
+          { move: "Kc3", correct: false },
+          { move: "Kd4", correct: false }
+        ],
+        feedback: "e4+ works because the white king protects e4. The pawn checks the black king and gains space for the endgame."
       }
     ];
 
     let currentPuzzle = 0;
+    let activeAnswered = false;
+    let streak = 0;
+    const solvedPuzzles = new Set();
 
     function buildHeroBoard() {
       const board = document.getElementById("heroBoard");
@@ -1298,18 +1638,83 @@
       return `${files[col]}${8 - row}`;
     }
 
+    function renderMiniBoards() {
+      document.querySelectorAll(".mini-board").forEach((board) => {
+        const squares = fenToSquares(board.dataset.fen);
+        board.innerHTML = "";
+        squares.forEach((piece, index) => {
+          const row = Math.floor(index / 8);
+          const col = index % 8;
+          const square = document.createElement("span");
+          square.className = `mini-square ${(row + col) % 2 === 0 ? "light" : "dark"}`;
+          square.textContent = piece;
+          board.appendChild(square);
+        });
+      });
+    }
+
+    function updatePuzzleStats() {
+      document.getElementById("puzzleCounter").textContent = `${currentPuzzle + 1} / ${puzzles.length}`;
+      document.getElementById("puzzleSolved").textContent = solvedPuzzles.size;
+      document.getElementById("puzzleStreak").textContent = streak;
+      document.getElementById("puzzleProgress").style.width = `${(solvedPuzzles.size / puzzles.length) * 100}%`;
+    }
+
+    function lockAnswers(selectedButton, selectedWasCorrect) {
+      const puzzle = puzzles[currentPuzzle];
+      const answers = document.getElementById("answers");
+
+      [...answers.children].forEach((child) => {
+        child.disabled = true;
+        const matching = puzzle.answers.find((item) => item.move === child.textContent);
+        if (matching && matching.correct) child.classList.add("correct");
+      });
+
+      if (selectedButton && !selectedWasCorrect) {
+        selectedButton.classList.add("wrong");
+      }
+    }
+
+    function handleAnswer(answer, button) {
+      if (activeAnswered) return;
+
+      const puzzle = puzzles[currentPuzzle];
+      activeAnswered = true;
+      lockAnswers(button, answer.correct);
+
+      if (answer.correct) {
+        if (!solvedPuzzles.has(currentPuzzle)) {
+          solvedPuzzles.add(currentPuzzle);
+          streak += 1;
+        }
+        document.getElementById("feedback").textContent = puzzle.feedback;
+      } else {
+        streak = 0;
+        document.getElementById("feedback").textContent = `Not quite. ${puzzle.feedback}`;
+      }
+
+      updatePuzzleStats();
+    }
+
     function renderPuzzle() {
       const puzzle = puzzles[currentPuzzle];
       const board = document.getElementById("puzzleBoard");
       const answers = document.getElementById("answers");
       const feedback = document.getElementById("feedback");
+      const hint = document.getElementById("puzzleHint");
       const squares = fenToSquares(puzzle.fen);
 
+      activeAnswered = false;
       document.getElementById("puzzleLevel").textContent = puzzle.level;
       document.getElementById("puzzleSide").textContent = puzzle.side;
       document.getElementById("puzzleTitle").textContent = puzzle.title;
       document.getElementById("puzzlePrompt").textContent = puzzle.prompt;
+      hint.textContent = puzzle.hint;
+      hint.classList.add("hidden");
       feedback.textContent = "Choose the strongest move.";
+      document.getElementById("hintPuzzle").disabled = false;
+      document.getElementById("revealPuzzle").disabled = false;
+      updatePuzzleStats();
 
       board.innerHTML = "";
       squares.forEach((piece, index) => {
@@ -1330,15 +1735,7 @@
         button.type = "button";
         button.className = "answer-button";
         button.textContent = answer.move;
-        button.addEventListener("click", () => {
-          [...answers.children].forEach((child) => {
-            child.disabled = true;
-            const matching = puzzle.answers.find((item) => item.move === child.textContent);
-            if (matching && matching.correct) child.classList.add("correct");
-          });
-          if (!answer.correct) button.classList.add("wrong");
-          feedback.textContent = answer.correct ? puzzle.feedback : `Not quite. ${puzzle.feedback}`;
-        });
+        button.addEventListener("click", () => handleAnswer(answer, button));
         answers.appendChild(button);
       });
     }
@@ -1383,9 +1780,31 @@
       renderPuzzle();
     });
 
-    document.getElementById("resetPuzzle").addEventListener("click", renderPuzzle);
+    document.getElementById("resetPuzzle").addEventListener("click", () => {
+      currentPuzzle = 0;
+      streak = 0;
+      solvedPuzzles.clear();
+      renderPuzzle();
+    });
+
+    document.getElementById("hintPuzzle").addEventListener("click", () => {
+      document.getElementById("puzzleHint").classList.remove("hidden");
+    });
+
+    document.getElementById("revealPuzzle").addEventListener("click", () => {
+      if (activeAnswered) return;
+
+      const puzzle = puzzles[currentPuzzle];
+      const correct = puzzle.answers.find((answer) => answer.correct);
+      activeAnswered = true;
+      streak = 0;
+      lockAnswers(null, false);
+      document.getElementById("feedback").textContent = `Solution: ${correct.move}. ${puzzle.feedback}`;
+      updatePuzzleStats();
+    });
 
     buildHeroBoard();
+    renderMiniBoards();
     renderCoordinates();
     renderPuzzle();
     wireTabs();
